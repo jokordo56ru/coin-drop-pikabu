@@ -973,7 +973,7 @@ function buyPad(){ const p=cost('pad'); if (S.won||S.wallet<p||1+S.pb+ST.padStar
   S.wallet-=p; S.pb++; sBuy(); save(); }
 function buyMerge(){ const p=mergePrice(); if (S.won||S.wallet<p) return;
   const byTier={}; S.coins.forEach((c,i)=>(byTier[c.tier] ??= []).push(i));
-  const pair=Object.keys(byTier).map(Number).sort((a,b)=>a-b).map(t=>byTier[t]).find(a=>a.length>=2);
+  const pair=Object.keys(byTier).map(Number).sort((a,b)=>b-a).map(t=>byTier[t]).find(a=>a.length>=2);
   if (!pair) return;
   S.wallet-=p; S.mb++;
   if (Math.random()<ST.mergeRefund) S.wallet+=p;
